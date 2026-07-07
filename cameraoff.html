@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera App</title>
+    <style>
+        video,canvas,img {
+            width: 300px;
+            height: 225px;
+            border: 1px solid #333;
+            margin: 10px;
+        }
+        .filters{
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Camera with Filters</h2>
+    <video id="video" autoplay></video>
+    <div class ="filters">
+        <select id="filter">
+            <option value="none">None</option>
+            <option value="grayscale(100%)">Grayscale</option>
+            <option value="sepia(100%)">Sepia</option>
+            <option value="invert(100%)">Invert</option>
+        </select>
+    </div>
+    <button onClick="capture()">Capture</button>
+    <canvas id="canvas"></canvas>
+    <a id="download" download="capture.png">Download Image</a>
+    <script>
+        const video=document.getElementById('video');
+        const  canvas=document.getElementById('canvas');
+        const context =canvas.getContext('2d');
+        const filter=document.getElementById('filter');
+        const download=document.getElementById('download');
+        navigator.mediaDevices.getUserMedia({ video: true})
+        .then(stream => video.srcObject = stream)
+        .catch(err => console.error(err));
+        filter.addEventListener('change', () =>
+    {
+        video.style.filter = filter.value;
+    });
+    function capture(){
+        context.filter = filter.value;
+        context.drawImage(video,0,0,canvas.width,canvas.height);
+        download.href = canvas.toDataURL();
+    }
+
+    </script>
+</body>
+</html>

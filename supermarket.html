@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermarket Bill Calculator</title>
+    <style>
+        body {
+            font-family: Arial,sans-serif;
+            background-color: aqua;
+            padding: 20px;
+        }
+        .container{
+            max-width: 400px;
+            background-color: aquamarine;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px  rgba(0,0,0,0.1);
+        }
+        h2{
+            text-align: center;
+            color: #4CAF50;
+        }
+        label{
+            display:block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button{
+            background-color: #4CAF50;
+            color:aliceblue;
+            padding: 10px;
+            width: 100%;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover{
+            background-color: #45a049;
+        }
+        .result{
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Supermarket Bill</h2>
+        <label>Rice(₹50/kg)</label>
+        <input type="number" id="riceQty" placeholder="Enter kg">
+        <label>Milk(₹30/L)</label>
+        <input type="number" id="milkQty" placeholder="Enter Litres">
+        <label>Fruits(₹80/kg)</label>
+        <input type="number" id="fruitQty" placeholder="Enter kg">
+        <button onclick="showBill()">Calculate Bill</button>
+        <div class="result" id="billOutput"></div>
+    </div>
+    <div class="card">                         
+        <h2>Checkout Cart</h2>
+        <button onclick="checkout()">Calculate Final Bill</button>
+        <div class="result" id="output"></div>
+    </div>
+    <script>
+        function calculateItemTotal(price, quantity){
+            return price * quantity;
+        }
+        function showBill(){
+            const riceQty = parseFloat(document.getElementById("riceQty").value) || 0;
+            const milkQty = parseFloat(document.getElementById("milkQty").value) || 0;
+            const fruitQty = parseFloat(document.getElementById("fruitQty").value) || 0;
+            const riceTotal = calculateItemTotal(50,riceQty);
+            const milkTotal = calculateItemTotal(30,milkQty);
+            const fruitTotal = calculateItemTotal(80,fruitQty);
+            let total = riceTotal + milkTotal + fruitTotal;
+            if (total >= 300){
+                total -= 30;
+            }
+            document.getElementById("billOutput").textContent = "Final Bill Amount: ₹" + total.toFixed(2);
+        }
+    
+        //Calling before function expression causes error(no hoisting)
+        //calculateTotal();//Uncaught ReferenceError
+        //Function Expression(not hoisted)
+        const calculateTotal = function(prices){
+            return prices.reduce((sum,price) => sum + price,0);
+        };
+        //Arrow Function
+        const applyDiscount = (total) => {
+            return total > 300 ? total - 30 : total;
+        };
+        //callback Function Example
+        function checkout(){
+            const cartItems = [120,100,150];//Example prices: clothes,shoes,groceries
+            //step 1:Calculate total using function expression
+            let total = calculateTotal(cartItems);
+            //step 2:Use callback to apply discount 
+            processBill(total,applyDiscount);
+        }
+        //using callback function to apply discount
+        function processBill(total,discountCallback){
+            const finalAmount = discountCallback(total);
+            document.getElementById("output").textContent = `Total after discount: ₹${finalAmount}`;
+        }
+        </script>
+    </body>
+</html>
